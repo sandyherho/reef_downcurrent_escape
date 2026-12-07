@@ -1,0 +1,40 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Supplementary Materials: A Race and a Fractal: Escaping Reef-Wall Downcurrents"
+version: 0.0.1
+date-released: 2026-12-03
+license: MIT
+repository-code: "https://github.com/sandyherho/reef_downcurrent_escape"
+authors:
+  - family-names: Herho
+    given-names: "Sandy H. S."
+    email: sandyherho@itb.ac.id
+    affiliation: "Applied Geology Research Group, Bandung Institute of Technology"
+  - family-names: Wilopo
+    given-names: "Mukti D."
+    affiliation: "Department of Marine Sciences, University of Bengkulu"
+  - family-names: Anwar
+    given-names: "Iwan P."
+    email: iwanpanwar@itb.ac.id
+    affiliation: "Applied and Environmental Oceanography Research Group, Bandung Institute of Technology"
+  - family-names: Suwarman
+    given-names: Rusmawan
+    email: rusmawan@itb.ac.id
+    affiliation: "Atmospheric Science Research Group, Bandung Institute of Technology"
+  - family-names: Puradimaja
+    given-names: "Deny J."
+    email: denyjuanda@itb.ac.id
+    affiliation: "Applied Geology Research Group, Bandung Institute of Technology"
+  - family-names: Irawan
+    given-names: "Dasapta E."
+    email: dasaptaerwin@itb.ac.id
+    affiliation: "Applied Geology Research Group, Bandung Institute of Technology"
+keywords:
+  - scuba diving
+  - downcurrent
+  - chaotic advection
+  - lobe dynamics
+  - Melnikov method
+  - Boyle's law
+  - basin entropy
+  - transient chaos

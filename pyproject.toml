@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reef_downcurrent_escape"
+version = "0.0.1"
+description = "Supplementary Materials: A Race and a Fractal: Escaping Reef-Wall Downcurrents"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+    { name = "Sandy H. S. Herho", email = "sandyherho@itb.ac.id" },
+    { name = "Mukti D. Wilopo" },
+    { name = "Iwan P. Anwar", email = "iwanpanwar@itb.ac.id" },
+    { name = "Rusmawan Suwarman", email = "rusmawan@itb.ac.id" },
+    { name = "Deny J. Puradimaja", email = "denyjuanda@itb.ac.id" },
+    { name = "Dasapta E. Irawan", email = "dasaptaerwin@itb.ac.id" },
+]
+dependencies = ["numpy>=1.24", "scipy>=1.10", "matplotlib>=3.7",
+                "pillow>=9"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "License :: OSI Approved :: MIT License",
+    "Topic :: Scientific/Engineering :: Physics",
+    "Topic :: Scientific/Engineering :: Hydrology",
+    "Topic :: Education",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pycodestyle>=2.10"]
+
+[tool.setuptools]
+packages = ["reef_downcurrent_escape"]

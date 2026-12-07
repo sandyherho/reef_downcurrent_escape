@@ -1,0 +1,208 @@
+Results of the reef-wall downcurrent model
+==========================================
+All values are outputs of an idealized model with no observational data.
+
+Configuration
+-------------
+cells: depth and width D = 30 m, peak speed U0 = 1 m/s, pulsation eps = 0.25, period 80 s (Om = omega D / U0 = 2.36; exchange rate is largest at Om* = 2.40)
+along-wall half-width Ly = 25 m, lateral exit at |y| > 50 m; decay below the cells over 6 m
+diver: m = 100 kg, added mass 50 kg, CdA = 0.2 m^2, S = 12 surface L (compensator part 5 L), neutral at 12 m
+fins: V_swim = 0.8 m/s, thrust 65.6 N (6.7 kg); drag at U0 = 102.5 N (10.4 kg); swimmer number Phi = 0.80, Boyle number Bo = 1.18
+Boyle e-folding time at the neutral depth: 7.8 s
+net sinking force at 20 / 30 / 40 m: 14.6, 24.7, 30.8 N (1.49, 2.52, 3.14 kg)
+still-water sinking speed at 20 / 30 / 40 m: 0.38, 0.49, 0.55 m/s
+gas: 1200 surface L at the start (100 bar in a 12 L cylinder), 20 L/min at rest (1.67 bar/min at the surface), x4 at full effort; reaction time 5 s, compensator delay 3 s
+strict reserve: 500 surface L = 41.7 bar
+exits: up z < 5 m, too deep z > 40 m, rapid ascent faster than 0.3 m/s over 6 m, out of gas, |y| > 50 m, x > 60 m; runs of 600 s with dt = 0.1 s
+
+Water (Fig. 2)
+--------------
+lobe area at eps = 0.25: manifolds 242.5 m^2, Melnikov 253.1 m^2 (28.1% of the wall cell)
+relative difference manifolds/Melnikov - 1 for eps = 0.005, 0.01, 0.02, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3: -2.2e-05, -6.9e-05, -2.6e-04, -1.6e-03, -6.4e-03, -1.4e-02, -2.6e-02, -4.2e-02, -6.2e-02
+slope of log|difference| against log eps: 1.96
+max FTLE at phase 0: forward 0.039 s^-1, backward 0.039 s^-1
+water still in the wall cell after 1 / 10 / 30 periods: 0.726, 0.124, 0.047
+never left in 60 periods: 3.1%
+
+Divers, 20000 random releases per strategy (Fig. 3)
+----------------------------------------------------
+S0 passive: P_escape 0.003; escaped upward 0.003 [0.002, 0.004]; too deep 0.997 [0.996, 0.998]
+   strict escape 0.003 [0.002, 0.004]; escapes failing the strict test by exit depth > 18 m: 0.000, gas < 42 bar: 0.000, ascent rate: 0.000; median exit depth of escapes 5.0 m
+   median time to outcome 44 s (escapes 18 s); median deepest depth 40.0 m; median gas left at escape 99 bar
+S1 swim up: P_escape 0.559; escaped upward 0.559 [0.552, 0.566]; rapid ascent 0.425 [0.418, 0.432]; out of gas 0.016 [0.014, 0.018]
+   strict escape 0.279 [0.273, 0.286]; escapes failing the strict test by exit depth > 18 m: 0.000, gas < 42 bar: 0.043, ascent rate: 0.236; median exit depth of escapes 5.0 m
+   median time to outcome 112 s (escapes 119 s); median deepest depth 19.5 m; median gas left at escape 78 bar
+S2 compensator: P_escape 0.030; unresolved 0.019 [0.017, 0.021]; escaped upward 0.030 [0.028, 0.032]; too deep 0.654 [0.648, 0.661]; rapid ascent 0.297 [0.291, 0.303]
+   strict escape 0.001 [0.001, 0.002]; escapes failing the strict test by exit depth > 18 m: 0.000, gas < 42 bar: 0.000, ascent rate: 0.029; median exit depth of escapes 5.0 m
+   median time to outcome 109 s (escapes 184 s); median deepest depth 40.0 m; median gas left at escape 83 bar
+S3 swim along wall: P_escape 0.625; escaped upward 0.000 [0.000, 0.001]; escaped along the wall 0.625 [0.618, 0.631]; too deep 0.375 [0.368, 0.382]
+   strict escape 0.004 [0.003, 0.005]; escapes failing the strict test by exit depth > 18 m: 0.621, gas < 42 bar: 0.000, ascent rate: 0.000; median exit depth of escapes 36.8 m
+   median time to outcome 60 s (escapes 60 s); median deepest depth 38.7 m; median gas left at escape 77 bar
+S4 swim offshore: P_escape 0.121; escaped upward 0.004 [0.003, 0.005]; escaped offshore 0.117 [0.113, 0.122]; too deep 0.111 [0.107, 0.115]; rapid ascent 0.768 [0.762, 0.774]
+   strict escape 0.000 [0.000, 0.001]; escapes failing the strict test by exit depth > 18 m: 0.117, gas < 42 bar: 0.004, ascent rate: 0.003; median exit depth of escapes 34.8 m
+   median time to outcome 37 s (escapes 104 s); median deepest depth 23.2 m; median gas left at escape 60 bar
+S5 along wall + compensator: P_escape 1.000; escaped upward 0.001 [0.000, 0.001]; escaped along the wall 0.999 [0.999, 1.000]
+   strict escape 0.121 [0.117, 0.126]; escapes failing the strict test by exit depth > 18 m: 0.879, gas < 42 bar: 0.000, ascent rate: 0.000; median exit depth of escapes 24.5 m
+   median time to outcome 62 s (escapes 62 s); median deepest depth 25.3 m; median gas left at escape 77 bar
+
+Without compressible gas (S = 0, no Boyle feedback; Fig. 3d)
+-------------------------------------------------------------
+S0: P_escape 0.000, strict 0.000; rapid ascent 1.000
+S1: P_escape 0.540, strict 0.162; escaped upward 0.540; rapid ascent 0.116; out of gas 0.344
+S2: P_escape 0.000, strict 0.000; unresolved 0.072; rapid ascent 0.928
+S3: P_escape 1.000, strict 0.000; escaped along the wall 1.000; rapid ascent 0.000
+S4: P_escape 0.000, strict 0.000; rapid ascent 1.000
+S5: P_escape 0.999, strict 0.358; escaped along the wall 0.999; rapid ascent 0.001
+
+Race number of sideways escape, S3 (Fig. 5a, 5b)
+--------------------------------------------------
+drag-coupled: rule Pi < 1 matches the full-model outcome for 96.1% of 24000 divers; per-cell escape probability error: mean 0.029, max 0.154
+uncoupled: rule Pi < 1 matches the full-model outcome for 82.2% of 24000 divers; per-cell escape probability error: mean 0.172, max 0.626
+   0.80 < Pi <= 0.90: n = 688, P_escape = 0.914
+   0.90 < Pi <= 0.95: n = 369, P_escape = 0.558
+   0.95 < Pi <= 1.00: n = 354, P_escape = 0.175
+   1.00 < Pi <= 1.05: n = 411, P_escape = 0.066
+   escape probability first falls below 0.5 at Pi = 0.93
+
+Uncertainty exponent against time step and control rule (Fig. 5c, 5d)
+------------------------------------------------------------------------
+2000 random release points; deltas 0.003, 0.01, 0.03, 0.1, 0.3, 1 m
+S1 on/off rules, dt = 0.1, 0.05, 0.025 s: alpha = 0.42, 0.52, 0.60
+S1 smooth rules, dt = 0.1, 0.05, 0.025 s: alpha = 0.67, 0.69, 0.64
+S2 on/off rules, dt = 0.1, 0.05, 0.025 s: alpha = 0.43, 0.54, 0.52
+S2 smooth rules, dt = 0.1, 0.05, 0.025 s: alpha = 0.63, 0.55, 0.56
+S3 on/off rules, dt = 0.1, 0.05, 0.025 s: alpha = 1.16, 1.16, 1.08
+S3 smooth rules, dt = 0.1, 0.05, 0.025 s: alpha = 1.16, 1.16, 1.08
+S5 on/off rules, dt = 0.1, 0.05, 0.025 s: alpha = 0.82, 0.79, 0.79
+S5 smooth rules, dt = 0.1, 0.05, 0.025 s: alpha = 0.82, 0.87, 0.86
+
+Control delay and reaction time (Fig. 8)
+----------------------------------------
+control delay t_delay = 0.1, 1, 2, 3, 5, 8 s; 4000 releases per outcome, 1500 release points and smooth rules per exponent
+S1: P_escape = 0.741, 0.722, 0.633, 0.566, 0.430, 0.272; P_strict = 0.582, 0.505, 0.406, 0.294, 0.124, 0.054
+S2: P_escape = 0.076, 0.029, 0.037, 0.035, 0.041, 0.053; P_strict = 0.019, 0.002, 0.002, 0.002, 0.007, 0.028
+S5: P_escape = 1.000, 1.000, 1.000, 1.000, 1.000, 0.985; P_strict = 0.454, 0.261, 0.151, 0.124, 0.123, 0.028
+S1: alpha = 0.75, 0.53, 0.68, 0.62, 0.88, 0.49 (mean 0.66)
+S2: alpha = 0.89, 0.70, 0.33, 0.60, 0.69, 0.78 (mean 0.67)
+reaction time t_react = 0, 2.5, 5, 10, 15, 20 s
+S0: P_escape = 0.003, 0.003, 0.003, 0.003, 0.003, 0.003; P_strict = 0.003, 0.003, 0.003, 0.003, 0.003, 0.003
+S1: P_escape = 0.659, 0.604, 0.566, 0.434, 0.279, 0.167; P_strict = 0.444, 0.341, 0.294, 0.149, 0.080, 0.042
+S2: P_escape = 0.038, 0.031, 0.035, 0.019, 0.011, 0.008; P_strict = 0.007, 0.001, 0.002, 0.002, 0.002, 0.003
+S3: P_escape = 0.842, 0.742, 0.624, 0.370, 0.188, 0.093; P_strict = 0.005, 0.004, 0.004, 0.003, 0.003, 0.003
+S4: P_escape = 0.041, 0.085, 0.116, 0.112, 0.050, 0.020; P_strict = 0.000, 0.000, 0.000, 0.001, 0.002, 0.003
+S5: P_escape = 1.000, 1.000, 1.000, 1.000, 1.000, 0.964; P_strict = 0.255, 0.178, 0.124, 0.066, 0.037, 0.018
+race rule at Phi = 0.8, S = 12 L, 500 releases: accuracy = 0.894, 0.856, 0.826, 0.766, 0.816, 0.866; P_full = 0.824, 0.734, 0.638, 0.384, 0.198, 0.088; fraction Pi < 1 = 0.918, 0.854, 0.764, 0.562, 0.370, 0.218
+
+Linear stability of delayed buoyancy control (Fig. 9)
+-----------------------------------------------------
+Boyle stiffness kappa = 2.495 N/m, beta = 4.590 N per surface L, m_eff = 150 kg; omega_B = 0.1290 s^-1, T_B = 7.75 s
+critical delay tau_c = sqrt(2) T_B = 10.97 s
+best PD law at tau = 3 s: P = 1.420, D = 1.413 (K_p = 0.772 L/m, K_d = 5.956 L per m/s), slowest mode decays at 0.1779 s^-1
+tau = 1.00 s: stable area in [0, 4]^2 = 11.030 (boundary), 11.180 (charts); best decay rate 0.5799 s^-1
+tau = 3.00 s: stable area in [0, 4]^2 = 7.807 (boundary), 7.843 (charts); best decay rate 0.1779 s^-1
+tau = 6.00 s: stable area in [0, 4]^2 = 0.442 (boundary), 0.445 (charts); best decay rate 0.0647 s^-1
+tau = 9.00 s: stable area in [0, 4]^2 = 0.014 (boundary), 0.015 (charts); best decay rate 0.0189 s^-1
+tau = 10.50 s: stable area in [0, 4]^2 = 0.000 (boundary), 0.003 (charts); best decay rate 0.0040 s^-1
+speed-only law (D = 0), g = 0: smallest growth rate 0.0023, 0.0112, 0.0253, 0.0453, 0.0647 s^-1 at tau = 0.25, 1.25, 3.00, 6.00, 10.00 s
+speed-only law (D = 0), g = 0.1: smallest growth rate -0.0106, -0.0015, 0.0133, 0.0321, 0.0514 s^-1 at tau = 0.25, 1.25, 3.00, 6.00, 10.00 s
+speed-only law (D = 0), g = 0.3: smallest growth rate -0.0364, -0.0269, -0.0105, 0.0119, 0.0292 s^-1 at tau = 0.25, 1.25, 3.00, 6.00, 10.00 s
+root solvers on 120 random gains: max |semi-discretization - spectral| = 5.6e-06 s^-1, max |direct - spectral| = 3.6e-03 s^-1, max |chi(root)| = 2.0e-15
+spectral convergence, N = 4, 6, 8, 10, 12, 16, 24, 32: errors 5.1e-07, 7.4e-11, 1.3e-14, 3.7e-14, 2.3e-14, 1.6e-14, 1.1e-13, 1.6e-13
+
+Delayed control in the full diver model (Fig. 10)
+-------------------------------------------------
+0.1 mm kicks, 32 gain pairs at tau = 1, 3, 6, 9 s: |full - linear| growth rate median 0.0006, max 0.0050 s^-1; sign agrees for 32 of 32
+porpoising at tau = 3 s, D = 0.687: P = 1.05, 1.18, 1.30, 1.43, 1.56, 1.68, 1.81, 1.94, 2.06, 2.19, 2.31, 2.44, 2.57, 2.69, 2.82, 2.95, 3.07, 3.20
+   amplitude, full model: 0.00, 0.00, 0.00, 0.00, 0.00, 0.02, 0.09, 0.17, 0.24, 0.30, 0.36, 0.42, 0.47, 0.52, 0.56, 0.61, 0.65, 0.69 m
+   amplitude, harmonic balance: 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.08, 0.16, 0.23, 0.30, 0.36, 0.41, 0.47, 0.51, 0.56, 0.60, 0.65, 0.69 m
+   period, full model: nan, nan, 88.5, 70.8, 62.6, 56.5, 52.0, 48.6, 45.8, 43.5, 41.5, 39.8, 38.4, 37.1, 36.0, 34.9, 34.0, 33.2 s
+   period, harmonic balance: nan, nan, nan, nan, nan, nan, 50.7, 47.4, 44.7, 42.5, 40.6, 39.0, 37.6, 36.4, 35.2, 34.3, 33.4, 32.5 s
+   amplitude error where both > 0.05 m: max 0.011 m; period error max 1.4 s
+0.5 m kick, pd_best: outcome unresolved at 900 s, depth range 12.5 to 13.7 m
+0.5 m kick, pd_hopf: outcome unresolved at 900 s, depth range 12.4 to 13.3 m
+0.5 m kick, threshold: outcome out of gas at 296 s, depth range 12.2 to 179.5 m
+kicks -6.00, -4.21, -2.96, -2.08, -1.46, -1.03, -0.72, -0.51, -0.36, -0.25, 0.25, 0.36, 0.50, 0.72, 1.02, 1.45, 2.06, 2.92, 4.15, 5.89, 8.37, 11.89, 16.89, 24.00 m, pd law: back to rest for kicks -1.46 to 5.89 m
+kicks -6.00, -4.21, -2.96, -2.08, -1.46, -1.03, -0.72, -0.51, -0.36, -0.25, 0.25, 0.36, 0.50, 0.72, 1.02, 1.45, 2.06, 2.92, 4.15, 5.89, 8.37, 11.89, 16.89, 24.00 m, threshold law: back to rest for no kick
+downcurrent, S2 with PD law over P, D in [0, 4]: P_escape 0.000 to 0.019; P_strict 0.000 to 0.003 (best at P = 0.0, D = 0.0); threshold rule P_escape 0.032, P_strict 0.001
+   rapid ascent with PD law: 0.000 to 0.995; threshold rule 0.292
+downcurrent, S5 with PD law over P, D in [0, 4]: P_escape 0.344 to 1.000; P_strict 0.003 to 0.293 (best at P = 4.0, D = 1.0); threshold rule P_escape 1.000, P_strict 0.118
+   rapid ascent with PD law: 0.000 to 0.045; threshold rule 0.000
+
+Transient-chaos metrics (Fig. 11)
+---------------------------------
+water in the wall cell: kappa = 0.00207 s^-1, lambda (saddle) = 0.00809 s^-1, kappa/lambda = 0.26; trapped after 40 periods 3.1%
+S1: FTLE quantiles 10/50/90% = -0.0402, -0.0039, 0.0350 s^-1, positive for 45%; long-lived mean 0.0002 s^-1; kappa 0.0060 s^-1; alpha (smooth) 0.67; kappa/lambda 30.16
+   reversal layering, delta = 0.03, 0.1, 0.3 m: changed outcomes 10, 26, 57; reversal count differs 0.80, 0.73, 0.70 (changed) vs 0.027, 0.052, 0.101 (unchanged)
+S2: FTLE quantiles 10/50/90% = -0.0421, 0.0020, 0.0351 s^-1, positive for 53%; long-lived mean 0.0099 s^-1; kappa 0.0121 s^-1; alpha (smooth) 0.63; kappa/lambda 1.22
+   reversal layering, delta = 0.03, 0.1, 0.3 m: changed outcomes 15, 26, 72; reversal count differs 0.93, 0.73, 0.83 (changed) vs 0.031, 0.070, 0.116 (unchanged)
+S3: FTLE quantiles 10/50/90% = -0.0438, 0.0073, 0.0323 s^-1, positive for 60%; long-lived mean 0.0093 s^-1; kappa 0.0237 s^-1; alpha (smooth) 1.16; kappa/lambda 2.54
+   reversal layering, delta = 0.03, 0.1, 0.3 m: changed outcomes 2, 10, 26; reversal count differs 0.00, 0.40, 0.54 (changed) vs 0.001, 0.007, 0.020 (unchanged)
+S5: FTLE quantiles 10/50/90% = -0.0386, -0.0018, 0.0213 s^-1, positive for 46%; long-lived mean 0.0019 s^-1; kappa undefined; alpha (smooth) 0.82; kappa/lambda undefined
+   reversal layering, delta = 0.03, 0.1, 0.3 m: changed outcomes 1, 5, 13; reversal count differs 1.00, 1.00, 1.00 (changed) vs 0.005, 0.024, 0.059 (unchanged)
+
+Realistic sea (Figs. 12, 13)
+----------------------------
+reef boundary layer: delta = 3 m, z0 = 0.05 m, displacement thickness 0.68 m; downflow at 0.3, 0.5, 1, 2 m from the reef = 0.47, 0.58, 0.74, 0.91 of the idealized value
+irregular pulsing: relative bandwidth 0.2, 8 components; turbulence: 15% of U0 per component, eddies 10 to 0.5 m, 32 modes
+S0: P_escape / strict by sea ideal/wall/pulse/turb/all: 0.003 / 0.003; 0.012 / 0.012; 0.009 / 0.009; 0.009 / 0.009; 0.025 / 0.021
+S1: P_escape / strict by sea ideal/wall/pulse/turb/all: 0.566 / 0.294; 0.659 / 0.397; 0.665 / 0.313; 0.526 / 0.189; 0.757 / 0.325
+S2: P_escape / strict by sea ideal/wall/pulse/turb/all: 0.035 / 0.002; 0.031 / 0.005; 0.026 / 0.002; 0.057 / 0.004; 0.046 / 0.005
+S3: P_escape / strict by sea ideal/wall/pulse/turb/all: 0.624 / 0.004; 0.650 / 0.011; 0.622 / 0.006; 0.627 / 0.007; 0.648 / 0.023
+S4: P_escape / strict by sea ideal/wall/pulse/turb/all: 0.116 / 0.000; 0.133 / 0.001; 0.118 / 0.002; 0.142 / 0.003; 0.167 / 0.007
+S5: P_escape / strict by sea ideal/wall/pulse/turb/all: 1.000 / 0.124; 1.000 / 0.162; 1.000 / 0.107; 1.000 / 0.106; 1.000 / 0.146
+race rule from the idealized mean flow against S3 in the realistic sea: right for 93.7% of 24000 divers
+S1: share of outcome uncertainty resolved by position at turbulence 0, 5, 10, 15, 20, 30%: 1.00, 0.68, 0.62, 0.54, 0.48, 0.40; alpha calm 0.74, turbulent (15%) 0.08
+S2: share of outcome uncertainty resolved by position at turbulence 0, 5, 10, 15, 20, 30%: 1.00, 0.60, 0.49, 0.47, 0.42, 0.39; alpha calm 0.56, turbulent (15%) 0.05
+S3: share of outcome uncertainty resolved by position at turbulence 0, 5, 10, 15, 20, 30%: 1.00, 0.95, 0.89, 0.82, 0.76, 0.62; alpha calm 0.73, turbulent (15%) 0.52
+S5: share of outcome uncertainty resolved by position at turbulence 0, 5, 10, 15, 20, 30%: 1.00, 0.84, 0.56, 0.57, 0.57, 0.54; alpha calm 0.66, turbulent (15%) 0.35
+field card, realistic sea, reaction 0, 5, 10 s:
+   S0: escape 0.025, 0.025, 0.025; safe 0.021, 0.021, 0.021; at 5 s too deep 0.973, rapid 0.002; gas used median 5 bar (90% 7 bar); exit depth median 5.0 m; deepest median 40.0 m
+   S1: escape 0.863, 0.757, 0.569; safe 0.531, 0.325, 0.181; at 5 s too deep 0.000, rapid 0.239; gas used median 16 bar (90% 43 bar); exit depth median 5.0 m; deepest median 18.7 m
+   S2: escape 0.072, 0.046, 0.036; safe 0.018, 0.005, 0.011; at 5 s too deep 0.795, rapid 0.147; gas used median 15 bar (90% 28 bar); exit depth median 5.0 m; deepest median 40.0 m
+   S3: escape 0.851, 0.648, 0.414; safe 0.022, 0.023, 0.024; at 5 s too deep 0.351, rapid 0.000; gas used median 23 bar (90% 26 bar); exit depth median 36.4 m; deepest median 38.4 m
+   S4: escape 0.110, 0.167, 0.148; safe 0.003, 0.007, 0.013; at 5 s too deep 0.119, rapid 0.714; gas used median 11 bar (90% 36 bar); exit depth median 32.0 m; deepest median 23.3 m
+   S5: escape 1.000, 1.000, 1.000; safe 0.300, 0.146, 0.083; at 5 s too deep 0.000, rapid 0.000; gas used median 23 bar (90% 27 bar); exit depth median 24.4 m; deepest median 25.3 m
+
+Exit basins on the plane y = 0 (Fig. 4)
+---------------------------------------
+grid 500 x 280, boxes of 5 x 5 cells; perturbations 0.003, 0.01, 0.03, 0.1, 0.3, 1 m
+S0: S_b = 0.023, S_bb = 0.488, boundary boxes 4.7%, alpha = 0.94, f(delta) = 0.0005, 0.0005, 0.0032, 0.0120, 0.0270, 0.0725
+S1: S_b = 0.066, S_bb = 0.539, boundary boxes 12.2%, alpha = 0.46, f(delta) = 0.0077, 0.0127, 0.0168, 0.0278, 0.0565, 0.1227
+S2: S_b = 0.054, S_bb = 0.498, boundary boxes 10.9%, alpha = 0.50, f(delta) = 0.0060, 0.0095, 0.0135, 0.0285, 0.0617, 0.0970
+S3: S_b = 0.028, S_bb = 0.491, boundary boxes 5.6%, alpha = 1.02, f(delta) = 0.0003, 0.0005, 0.0018, 0.0075, 0.0208, 0.0783
+S4: S_b = 0.042, S_bb = 0.542, boundary boxes 7.8%, alpha = 0.78, f(delta) = 0.0013, 0.0025, 0.0047, 0.0127, 0.0400, 0.1100
+S5: S_b = 0.026, S_bb = 0.498, boundary boxes 5.2%, alpha = 0.94, f(delta) = 0.0003, 0.0008, 0.0020, 0.0073, 0.0165, 0.0585
+
+Swimmer and Boyle numbers, 500 releases per cell (Fig. 6)
+---------------------------------------------------------
+Phi = 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6; S = 4, 8, 12, 16, 20, 24 L (Bo = 0.39, 0.78, 1.18, 1.57, 1.96, 2.35)
+S0 at S = 12 L: P_escape = 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+S1 at S = 12 L: P_escape = 0.01, 0.03, 0.18, 0.56, 0.93, 1.00, 1.00, 1.00
+S2 at S = 12 L: P_escape = 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02, 0.02
+S3 at S = 12 L: P_escape = 0.00, 0.00, 0.03, 0.64, 1.00, 1.00, 1.00, 1.00
+S4 at S = 12 L: P_escape = 0.00, 0.00, 0.02, 0.13, 0.11, 0.07, 0.06, 0.11
+S5 at S = 12 L: P_escape = 0.01, 0.31, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00
+smallest Phi with P_escape >= 0.9 for S1, S = 4, 8, 12, 16, 20, 24 L: 1, 1, 1, 1.2, 1.2, 1.2
+smallest Phi with P_escape >= 0.9 for S3, S = 4, 8, 12, 16, 20, 24 L: 0.6, 0.8, 1, 1, 1.2, 1.2
+smallest Phi with P_escape >= 0.9 for S5, S = 4, 8, 12, 16, 20, 24 L: 0.4, 0.4, 0.6, 0.6, 0.8, 1
+highest P_escape of S2 (compensator alone) anywhere: 0.044
+strict escape: escape no deeper than 18 m, no ascent faster than 10 m/min over more than 3 m, at least 42 bar left (500 L in a 12 L cylinder)
+S0 at S = 12 L: P_strict = 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+S1 at S = 12 L: P_strict = 0.01, 0.03, 0.09, 0.29, 0.64, 0.67, 0.26, 0.15
+S2 at S = 12 L: P_strict = 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+S3 at S = 12 L: P_strict = 0.00, 0.00, 0.00, 0.00, 0.01, 0.03, 0.06, 0.09
+S4 at S = 12 L: P_strict = 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+S5 at S = 12 L: P_strict = 0.00, 0.00, 0.06, 0.13, 0.17, 0.21, 0.28, 0.35
+largest P_strict anywhere: 0.880 (S1, Phi = 1.2, S = 4 L)
+
+Verification (Fig. 7)
+---------------------
+integrator, passive, dt = 1, 0.5, 0.25, 0.125, 0.0625 s: errors 9.7e-04, 5.6e-05, 3.4e-06, 2.1e-07, 1.3e-08 m; orders 4.11, 4.04, 4.02, 4.01
+integrator, finning, dt = 1, 0.5, 0.25, 0.125, 0.0625 s: errors 3.0e-03, 1.8e-04, 1.4e-05, 1.6e-06, 2.7e-07 m; orders 4.02, 3.75, 3.11, 2.54 (92 and 133 of 200 divers stay clear of wall and surface)
+area preservation of the period map, dt = 2, 1, 0.5, 0.25 s: max |det J - 1| = 7.3e-05, 3.2e-06, 1.6e-07, 1.8e-08
+Melnikov closed form vs quadrature: max difference 1.7e-16
+velocity divergence (finite differences): max 1.1e-10 s^-1
+P_escape for dt = 0.2, 0.1, 0.05 s: S0 0.003, 0.003, 0.003; S1 0.555, 0.567, 0.571; S2 0.034, 0.031, 0.031; S3 0.629, 0.631, 0.631; S4 0.116, 0.116, 0.116; S5 1.000, 1.000, 1.000
+largest change of any outcome probability between dt = 0.1 and 0.05 s: 0.007
+P_strict for dt = 0.2, 0.1, 0.05 s: S0 0.003, 0.003, 0.003; S1 0.275, 0.284, 0.286; S2 0.002, 0.002, 0.002; S3 0.003, 0.003, 0.003; S4 0.000, 0.000, 0.000; S5 0.115, 0.117, 0.118
+largest change of P_strict between dt = 0.1 and 0.05 s: 0.002
